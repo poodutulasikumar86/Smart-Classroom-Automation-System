@@ -1,90 +1,163 @@
-# Smart Classroom Automation System
+# Smart Classroom Automation System Using ESP32
 
-## Project Overview
+## 1. Project Overview
 
-The Smart Classroom Automation System is an IoT-based project designed to automate classroom lighting and fan operations using an ESP32 microcontroller and various sensors.
+The Smart Classroom Automation System is an IoT-based project designed to automate classroom lighting and fan control. It uses an ESP32 microcontroller and different sensors to detect human presence, light intensity, temperature and humidity.
 
-The system detects the presence of people, monitors light intensity and temperature, and automatically controls classroom electrical appliances. It helps reduce unnecessary power consumption and improves classroom convenience.
+The system automatically controls classroom lights and fans based on environmental conditions. It also displays sensor information on an LCD and supports remote monitoring through a web dashboard.
 
-## Project Objectives
+## 2. Objectives
 
-- Automate classroom lighting based on light intensity and human presence.
-- Control fans according to room temperature.
-- Monitor classroom environmental conditions using sensors.
-- Display real-time information on an LCD.
+- Automate classroom lighting based on human presence and light intensity.
+- Control the fan based on room temperature.
+- Monitor classroom environmental conditions.
+- Display sensor readings using an LCD.
 - Enable remote monitoring through an IoT dashboard.
+- Reduce unnecessary electricity consumption.
 
-## Hardware Components
+## 3. Hardware Components
 
-- ESP32 Development Board
-- PIR Motion Sensor
-- IR Sensor
-- LDR Sensor
-- DHT11 Temperature and Humidity Sensor
-- 16x2 I2C LCD Display
-- Relay Module
-- LED Lights
-- DC Fan
-- Buzzer
-- Breadboard and Jumper Wires
+| Component | Purpose |
+|---|---|
+| ESP32 | Main microcontroller |
+| PIR Sensor | Detects human presence |
+| IR Sensor | Detects nearby objects |
+| LDR Sensor | Measures light intensity |
+| DHT11/DHT22 | Measures temperature and humidity |
+| 16x2 I2C LCD | Displays sensor information |
+| Relay Module | Controls electrical devices |
+| LED Lights | Classroom lighting |
+| DC Fan | Temperature control |
+| Buzzer | Fault indication |
 
-## Software and Technologies
+## 4. System Architecture
+
+The ESP32 acts as the main controller. It receives information from sensors and controls the connected output devices.
+
+![System Architecture](images/system_architecture.png)
+
+## 5. Circuit Diagram
+
+The circuit connects the ESP32 with sensors, LCD, relay modules and output devices.
+
+![Circuit Diagram](images/circuit_diagram.png)
+
+## 6. Working Principle
+
+1. The LDR sensor detects surrounding light intensity.
+2. PIR and IR sensors help detect human presence.
+3. When the classroom is dark and a person is detected, the lights turn ON.
+4. The temperature sensor measures temperature and humidity.
+5. When the temperature exceeds the set threshold, the fan turns ON.
+6. The LCD displays sensor readings and system status.
+7. The web dashboard allows monitoring and manual control.
+
+## 7. Simulation and Analysis Outputs
+
+### 7.1 LCD and Circuit Output
+
+The LCD displays the temperature and the operating condition of the fan.
+
+![LCD Output](images/lcd_output.png)
+
+### 7.2 Analysis Output 2 – Testing and Validation
+
+The system was tested under different operating conditions.
+
+![Analysis Output 2](images/analysis_output_2.png)
+
+### 7.3 Analysis Output 3 – Dashboard and Control Results
+
+The dashboard provides sensor monitoring and automatic/manual control options.
+
+![Analysis Output 3](images/analysis_output_3.png)
+
+### 7.4 Expected Versus Measured Results
+
+| Parameter | Expected Result | Observed Result |
+|---|---|---|
+| Cool temperature | Fan OFF | 12.9°C, Fan OFF |
+| High temperature | Fan ON | 46.9°C, Fan ON |
+| PIR detection | Motion detected | Motion event detected |
+| Occupancy status | Occupied state displayed | Occupied status displayed |
+
+### 7.5 Dashboard Output
+
+The web dashboard displays sensor readings and output status.
+
+![Dashboard Output](images/dashboard_output.png)
+
+## 8. Hardware Prototype
+
+The prototype demonstrates the connections between the ESP32, sensors, LCD, relay module and output devices.
+
+![Hardware Prototype](images/hardware_prototype.jpg)
+
+## 9. Simulation Results
+
+The following conditions were tested:
+
+- Cool temperature condition – Fan OFF.
+- High temperature condition – Fan ON.
+- PIR motion detection – Occupied status displayed.
+- LCD output – Temperature and system status displayed.
+- Dashboard operation – Automatic and manual modes.
+
+### Cool Temperature Simulation
+
+![Cool Temperature Output](images/cool_temperature.png)
+
+### High Temperature Simulation
+
+![High Temperature Output](images/high_temperature.png)
+
+### PIR Motion Detection Simulation
+
+![PIR Motion Output](images/pir_motion_output.png)
+
+## 10. Software and Technologies Used
 
 - Arduino IDE
 - Embedded C / Arduino Programming
 - ESP32
 - Internet of Things (IoT)
-- Arduino Cloud
+- Web Dashboard
+- Wokwi Simulation
 
-## Working Principle
+## 11. Source Code
 
-1. The LDR sensor detects the light intensity inside the classroom.
-2. PIR and IR sensors detect the presence of people.
-3. When the classroom is dark and a person is detected, the lights are automatically switched ON.
-4. The DHT11 sensor measures the temperature and humidity.
-5. When the temperature exceeds the predefined threshold, the fan is switched ON.
-6. The LCD displays the system information.
-7. IoT connectivity enables remote monitoring of classroom conditions.
+The complete Arduino source code is available in this repository.
 
-## Main Features
+[View Smart Classroom Automation Source Code](Smart_Classroom_Automation.ino)
 
-- Automatic lighting control.
-- Temperature-based fan control.
-- Human presence detection.
-- Real-time sensor monitoring.
-- LCD-based information display.
-- IoT-based remote monitoring.
-- Energy-efficient classroom management.
+## 12. Applications
 
-## Project Documentation
+- Smart classrooms
+- Educational institutions
+- Smart offices
+- Energy-efficient buildings
+- Motion-based lighting systems
+- Temperature-based cooling automation
 
-This repository contains the documentation of all four project tasks.
+## 13. Advantages
 
-| Task | Description |
-|---|---|
-| Task 1 | Project Topic Selection and Company Analysis |
-| Task 2 | Conceptual Design |
-| Task 3 | Detailed Design |
-| Task 4 | Prototype Development |
+- Automatic sensor-based control.
+- Manual control through the dashboard.
+- Reduces unnecessary electricity usage.
+- Remote monitoring of classroom conditions.
+- Real-time LCD monitoring.
+- Easy simulation and testing.
 
-## Applications
+## 14. Limitations
 
-- Smart Classrooms
-- Educational Institutions
-- Smart Buildings
-- Energy-Efficient Automation Systems
-- IoT-Based Monitoring Systems
+- Temperature monitoring depends on sensor accuracy.
+- PIR sensors may not detect a stationary person.
+- Sensor readings may vary with environmental conditions.
+- Dashboard operation depends on network connectivity.
 
-## Project Domain
+## 15. Conclusion
 
-Internet of Things (IoT), Embedded Systems and Automation.
+The Smart Classroom Automation System using ESP32 provides an automated and energy-efficient solution for classroom management. By integrating sensors, an LCD, relay modules and IoT technology, the system helps control classroom appliances and monitor environmental conditions.
 
-## Developed By
+The simulation and testing demonstrate temperature-based fan control, motion detection, LCD output and dashboard operation.
 
-**Department:** Electronics and Communication Engineering (ECE)
-
-**Institution:** SRM Institute of Science and Technology, Tiruchirappalli.
-
----
-
-*This project demonstrates the use of IoT and embedded systems to develop an intelligent and energy-efficient classroom environment.*
